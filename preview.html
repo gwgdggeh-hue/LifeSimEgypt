@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeSimEgypt - معاينة</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #1e1e1e; color: white; text-align: center; padding: 20px; margin: 0; }
+        .container { background: #2d2d2d; padding: 20px; border-radius: 15px; max-width: 400px; margin: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        h1 { color: #4CAF50; }
+        .info { font-size: 20px; margin: 10px 0; background: #3a3a3a; padding: 10px; border-radius: 8px; }
+        button { background: #4CAF50; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-size: 16px; margin: 8px; cursor: pointer; width: 100%; transition: 0.3s; }
+        button:hover { background: #45a049; }
+        button:disabled { background: gray; cursor: not-allowed; }
+        input { padding: 10px; border-radius: 8px; border: none; width: 80%; margin-bottom: 15px; text-align: center; font-size: 16px;}
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="startScreen">
+    <h1>لايف سيم مصر 🎮</h1>
+    <p>اكتب اسمك عشان نبدأ الحياة:</p>
+    <input type="text" id="playerNameInput" placeholder="اسمك هنا...">
+    <button onclick="startGame()">ابدأ اللعبة</button>
+</div>
+
+<div class="container hidden" id="gameScreen">
+    <h1>الحياة مستمرة..</h1>
+    <div class="info">الاسم: <span id="uiName"></span></div>
+    <div class="info">السن: <span id="uiAge">10</span> سنة</div>
+    <div class="info">الفلوس: <span id="uiMoney">500</span> جنيه</div>
+    
+    <button onclick="doAction('school')">روح المدرسة 📚</button>
+    <button onclick="doAction('work')">اشتغل شغلانة 💼</button>
+    <button onclick="doAction('advanceYear')">عيش سنة كمان (كبر) ⏳</button>
+    
+    <div class="info" style="font-size:14px; color:#aaa; margin-top:20px;" id="logBox">سجل الأحداث: <br>بدأت اللعبة..</div>
+</div>
+
+<script>
+    let player = { name: "", age: 10, money: 500 };
+
+    function startGame() {
+        let nameInput = document.getElementById("playerNameInput").value;
+        if (nameInput === "") {
+            alert("لازم تكتب اسمك الأول!");
+            return;
+        }
+        player.name = nameInput;
+        
+        document.getElementById("startScreen").classList.add("hidden");
+        document.getElementById("gameScreen").classList.remove("hidden");
+        updateUI("أهلاً بك يا " + player.name);
+    }
+
+    function updateUI(logMessage) {
+        document.getElementById("uiName").innerText = player.name;
+        document.getElementById("uiAge").innerText = player.age;
+        document.getElementById("uiMoney").innerText = player.money;
+        if (logMessage) {
+            document.getElementById("logBox").innerHTML = "سجل الأحداث: <br>" + logMessage;
+        }
+    }
+
+    function doAction(action) {
+        let log = "";
+        if (action === 'school') {
+            if (player.age < 18) {
+                player.money -= 10;
+                log = "روحت المدرسة. مستواك زاد (مصاريف: 10 جنيه)";
+            } else {
+                log = "إنت كبرت على المدرسة!";
+            }
+        } else if (action === 'work') {
+            if (player.age >= 15) {
+                let earned = Math.floor(Math.random() * 100) + 50; // من 50 لـ 150
+                player.money += earned;
+                log = "اشتغلت وكسبت " + earned + " جنيه!";
+            } else {
+                log = "لسه صغير على الشغل!";
+            }
+        } else if (action === 'advanceYear') {
+            player.age++;
+            log = "عيد ميلاد سعيد! بقيت عندك " + player.age + " سنة.";
+        }
+        updateUI(log);
+    }
+</script>
+</body>
+      </html>
