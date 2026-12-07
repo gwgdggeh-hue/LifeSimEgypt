@@ -1,0 +1,35 @@
+{
+  "cities": {
+    "Cairo": {
+      "name_ar": "القاهرة",
+      "latitude": 30.0444,
+      "longitude": 31.2357
+    },
+    "Alexandria": {
+      "name_ar": "الإسكندرية",
+      "latitude": 31.2001,
+      "longitude": 29.9187
+    },
+    "Giza": {
+      "name_ar": "الجيزة",
+      "latitude": 30.0131,
+      "longitude": 31.2089
+    }
+  },
+  "cars": [
+    {
+      "model": "Fiat 128",
+      "price": 50000,
+      "speed": 120
+    },
+    {
+      "model": "Hyundai Elantra",
+      "price": 350000,
+      "speed": 180
+    }
+  ],
+  "living_costs": {
+    "food_per_day": 50,
+    "transport_per_day": 20
+  }
+}
