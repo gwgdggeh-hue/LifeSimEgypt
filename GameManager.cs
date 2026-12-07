@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     public string playerName = "Player";
     public bool isMale = true;
     public int age = 10;
+    public int money = 500; // رصيد مبدئي
     public string currentCity = "Cairo";
 
     void Awake()
